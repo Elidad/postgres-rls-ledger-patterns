@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      # Local throwaway database with no published port, so no password is needed.
+      POSTGRES_HOST_AUTH_METHOD: trust
+      PGUSER: postgres
+    volumes:
+      - .:/repo:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      retries: 30
